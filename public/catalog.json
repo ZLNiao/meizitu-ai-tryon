@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "id": "demo-coat",
+      "title": "示例服装 01",
+      "collection": "realistic",
+      "season": "winter",
+      "tags": ["外套", "演示占位"],
+      "image": null,
+      "demo": true
+    },
+    {
+      "id": "demo-dress",
+      "title": "示例服装 02",
+      "collection": "realistic",
+      "season": "spring",
+      "tags": ["连衣裙", "演示占位"],
+      "image": null,
+      "demo": true
+    },
+    {
+      "id": "demo-anime",
+      "title": "示例服装 03",
+      "collection": "anime",
+      "season": "summer",
+      "tags": ["动漫", "演示占位"],
+      "image": null,
+      "demo": true
+    }
+  ]
+}
