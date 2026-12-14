@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e9">
+  <meta name="description" content="美姿图新项目原型：本地服装目录与可配置的 AI 试穿工作流。">
+  <title>美姿图 · 服装图册与试穿原型</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="美姿图首页">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span><strong>美姿图</strong><small>服装图册 · AI 试穿</small></span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="#catalog">服装图册</a>
+      <a href="#try-on">AI 试穿</a>
+      <a href="#about">项目说明</a>
+    </nav>
+    <span class="draft-badge">新项目原型</span>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">COSTUME CATALOG · TRY-ON WORKFLOW</p>
+        <h1 id="hero-title">先挑服装，再预览搭配。</h1>
+        <p class="hero-copy">一个从零编写的目录与试穿工作流原型。当前只含演示占位数据，不含现有网站图库、人物照片或第三方模型服务。</p>
+        <a class="button button-dark" href="#catalog">浏览演示目录</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card art-card-back"><span>衣</span></div>
+        <div class="art-card art-card-front"><span>试</span></div>
+        <span class="art-spark spark-one">✳</span>
+        <span class="art-spark spark-two">✳</span>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / CATALOG</p>
+          <h2 id="catalog-title">服装图册</h2>
+          <p>示例条目用于演示筛选、搜索和收藏；替换成经授权的图片前，不代表真实商品或现有图库。</p>
+        </div>
+        <label class="search-box">
+          <span class="sr-only">搜索服装</span>
+          <input id="search" type="search" placeholder="搜索名称或标签" autocomplete="off">
+          <span aria-hidden="true">⌕</span>
+        </label>
+      </div>
+
+      <div class="filters" role="group" aria-label="服装类型筛选">
+        <button class="filter-chip active" type="button" data-collection="all" aria-pressed="true">全部</button>
+        <button class="filter-chip" type="button" data-collection="realistic" aria-pressed="false">写实服装</button>
+        <button class="filter-chip" type="button" data-collection="anime" aria-pressed="false">动漫服装</button>
+        <button class="filter-chip" type="button" data-collection="favorites" aria-pressed="false">我的收藏</button>
+        <label class="season-filter">季节
+          <select id="season">
+            <option value="all">全部</option>
+            <option value="spring">春</option>
+            <option value="summer">夏</option>
+            <option value="autumn">秋</option>
+            <option value="winter">冬</option>
+            <option value="party">派对</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="catalog-status" id="catalog-status" role="status" aria-live="polite"></div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+
+    <section class="tryon-section" id="try-on" aria-labelledby="tryon-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 / TRY-ON</p>
+          <h2 id="tryon-title">创建试穿预览</h2>
+          <p>图片只在你点击生成时发送到本机配置的模型服务；本原型不会保存上传文件。</p>
+        </div>
+        <span class="provider-pill" id="provider-status">检查模型服务…</span>
+      </div>
+
+      <form id="tryon-form" class="tryon-card">
+        <div class="upload-columns">
+          <label class="upload-panel" for="person-image">
+            <span class="step-number">1</span>
+            <strong>上传人物照片</strong>
+            <span>JPG、PNG 或 WebP，单张最大 8 MB。</span>
+            <input id="person-image" name="person" type="file" accept="image/jpeg,image/png,image/webp" required>
+            <div class="preview-stack" id="person-preview"></div>
+          </label>
+          <label class="upload-panel" for="garment-images">
+            <span class="step-number">2</span>
+            <strong>上传服装参考图</strong>
+            <span>上传 1 张整套，或 2 张上下装；每张最大 8 MB。</span>
+            <input id="garment-images" name="garments" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+            <div class="preview-stack" id="garment-previews"></div>
+          </label>
+        </div>
+        <label class="prompt-label" for="prompt">试穿说明 <span>可选</span></label>
+        <textarea id="prompt" name="prompt" rows="3" maxlength="1000" placeholder="例如：保留人物的脸、姿势和背景，只替换服装；尽量还原参考图的颜色和剪裁。"></textarea>
+        <div class="form-footer">
+          <p class="privacy-note">上传内容不会写入本地服务器磁盘。配置模型后，图片会发送给你指定的 API 服务。</p>
+          <button class="button button-dark" id="generate-button" type="submit">生成试穿预览</button>
+        </div>
+        <div class="generation-status" id="generation-status" role="status" aria-live="polite"></div>
+        <div class="result-wrap hidden" id="result-wrap">
+          <h3>生成结果</h3>
+          <img id="result-image" alt="AI 试穿生成结果">
+        </div>
+      </form>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <p class="eyebrow">03 / PROJECT NOTES</p>
+      <h2 id="about-title">关于这个原型</h2>
+      <div class="about-grid">
+        <article><h3>从零编写</h3><p>这是一个新建代码草稿，不是从现有网站提取的源码，也没有既有开源维护历史或用户采用数据。</p></article>
+        <article><h3>素材尚未加入</h3><p>仓库草稿不包含现有图库、人物照片、商品图、模型密钥或网站数据导出。请只添加拥有公开权利的素材。</p></article>
+        <article><h3>模型需自行配置</h3><p>试穿界面通过服务端代理连接你配置的兼容 API。未设置模型 URL 与密钥时，生成按钮会返回明确提示。</p></article>
+      </div>
+      <p class="site-reference">功能参考：<a href="https://nz.cqzln.top" target="_blank" rel="noreferrer">nz.cqzln.top</a>。本原型不复用该网站源代码。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>美姿图 · 本地原型</span>
+    <span>许可证待项目所有者选择</span>
+  </footer>
+</body>
+</html>
