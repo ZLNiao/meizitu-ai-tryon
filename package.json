@@ -1,0 +1,14 @@
+{
+  "name": "meizitu-ai-tryon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A new, local-first outfit catalog and AI try-on starter project.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}
